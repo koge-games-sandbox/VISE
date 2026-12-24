@@ -1,4 +1,4 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -15,7 +15,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1e1e1e;font-family:
 .mc-title{font-size:clamp(24px,5vw,46px);font-weight:900;letter-spacing:3px;text-shadow:3px 3px 0 #000;margin-bottom:14px;text-align:center}
 .mc-title.clickable{cursor:pointer}
 .mc-title.clickable:hover{color:#c8ffa0}
-.panel{background:#3a3a3a;border:4px solid #b5b5b5;padding:10px;display:flex;flex-direction:column;gap:8px;width:min(94vw,430px)}
+.panel{background:#3a3a3a;borderif(isNaturalLiq(x,y,z)){liqQueue.delete(s);return}:4px solid #b5b5b5;padding:10px;display:flex;flex-direction:column;gap:8px;width:min(94vw,430px)}
 .btn{background:#6e6e6e;border:3px solid;border-color:#9e9e9e #3c3c3c #3c3c3c #9e9e9e;color:#fff;font-family:inherit;font-size:15px;font-weight:700;padding:10px;cursor:pointer;text-align:center;text-shadow:2px 2px 0 #000}
 .btn:active{border-color:#3c3c3c #9e9e9e #9e9e9e #3c3c3c}
 .btn.sel{background:#4d7a36;border-color:#74b354 #2d471f #2d471f #74b354}
@@ -1255,11 +1255,11 @@ function buildChunkMesh(ch){
                 // солнце: направление
                 const sunPos=new THREE.Vector3();
                 sunLight.getWorldPosition(sunPos);
-                const sunDir=new THREE.Vector3(wx+0.5-sunPos.x,wy+0.5-sunPos.y,wz+0.5-sunPos.z).normalize();
+                const sunDir=new THREE.Vector3(wx+0.5-sunPos.x,y+0.5-sunPos.y,wz+0.5-sunPos.z).normalize();
                 // dayFactor: проверяем высоту солнца
                 const dayFactor=Math.max(0,Math.sin(worldTime*Math.PI*2));
                 if(dayFactor>0.05){
-                  const shade=computeRayShadow(wx,wy,wz,f,sunDir);
+                  const shade=computeRayShadow(wx,y,wz,f,sunDir);
                   const lit=shade*dayFactor;
                   aoVals=aoVals.map(a=>a*(0.45+0.55*lit));
                 }else{
@@ -1326,7 +1326,7 @@ setInterval(()=>{
     const id=getBlockWorld(x,y,z);
     if(id!==7&&id!==18){liqQueue.delete(s);return}
     if(id===18&&!runLava)return;
-    if(isNaturalLiq(x,y,z)){liqQueue.delete(s);return}
+   
     liqQueue.delete(s);
 
     const maxL=id===7?5:3;
@@ -2994,4 +2994,4 @@ initMenuWorld();
 animate(performance.now());
 </script>
 </body>
-</html>
+</html>>
